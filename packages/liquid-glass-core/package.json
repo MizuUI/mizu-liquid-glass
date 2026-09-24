@@ -1,0 +1,29 @@
+{
+  "name": "liquid-glass-core",
+  "version": "0.1.0",
+  "description": "Framework-agnostic liquid glass (real backdrop refraction, not frosted blur).",
+  "type": "module",
+  "license": "MIT",
+  "sideEffects": false,
+  "main": "./src/index.js",
+  "module": "./src/index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./src/index.js"
+    }
+  },
+  "files": [
+    "src",
+    "index.d.ts",
+    "README.md"
+  ],
+  "keywords": [
+    "liquid-glass",
+    "glassmorphism",
+    "refraction",
+    "backdrop-filter",
+    "svg-filter"
+  ]
+}

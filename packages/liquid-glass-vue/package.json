@@ -1,0 +1,42 @@
+{
+  "name": "liquid-glass-vue",
+  "version": "0.1.0",
+  "description": "A <LiquidGlass> component for Vue 3. Anything inside the tag sits on real refracting glass.",
+  "type": "module",
+  "license": "MIT",
+  "main": "./lib/liquid-glass-vue.umd.js",
+  "module": "./lib/liquid-glass-vue.es.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./lib/liquid-glass-vue.es.js",
+      "require": "./lib/liquid-glass-vue.umd.js"
+    }
+  },
+  "files": [
+    "lib",
+    "index.d.ts",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "vite build"
+  },
+  "dependencies": {
+    "liquid-glass-core": "0.1.0"
+  },
+  "peerDependencies": {
+    "vue": "^3.4.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.0",
+    "vite": "^7.0.0"
+  },
+  "keywords": [
+    "vue",
+    "vue3",
+    "liquid-glass",
+    "glassmorphism",
+    "refraction"
+  ]
+}
