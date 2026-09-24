@@ -4,9 +4,9 @@ You should publish THREE separate npm packages.
 
 Consumers should be able to install only what they need:
 
-npm install liquid-glass-core
-npm install liquid-glass-vue
-npm install liquid-glass-react
+npm install mizuui-liquid-glass-core
+npm install mizuui-liquid-glass-vue
+npm install mizuui-liquid-glass-react
 
 ---
 

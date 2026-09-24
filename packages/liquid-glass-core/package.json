@@ -1,5 +1,5 @@
 {
-  "name": "liquid-glass-core",
+  "name": "mizuui-liquid-glass-core",
   "version": "0.1.0",
   "description": "Framework-agnostic liquid glass (real backdrop refraction, not frosted blur).",
   "type": "module",
