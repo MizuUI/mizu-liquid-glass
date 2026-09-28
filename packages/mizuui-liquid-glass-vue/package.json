@@ -1,5 +1,5 @@
 {
-  "name": "mizuui-liquid-glass-vue",
+  "name": "@mizuui/liquid-glass-vue",
   "version": "0.1.0",
   "description": "A <LiquidGlass> component for Vue 3. Anything inside the tag sits on real refracting glass.",
   "type": "module",
@@ -23,7 +23,7 @@
     "build": "vite build"
   },
   "dependencies": {
-    "mizuui-liquid-glass-core": "0.1.0"
+    "@mizuui/liquid-glass-core": "0.1.0"
   },
   "peerDependencies": {
     "vue": "^3.4.0"

@@ -1,5 +1,5 @@
 {
-  "name": "mizuui-liquid-glass-react",
+  "name": "@mizuui/liquid-glass-react",
   "version": "0.1.0",
   "description": "A React LiquidGlass component. Anything inside the component sits on real refracting glass.",
   "type": "module",
@@ -27,7 +27,7 @@
   },
 
   "dependencies": {
-    "mizuui-liquid-glass-core": "0.1.0"
+    "@mizuui/liquid-glass-core": "0.1.0"
   },
 
   "peerDependencies": {
