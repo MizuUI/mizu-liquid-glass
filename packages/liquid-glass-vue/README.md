@@ -1,10 +1,10 @@
-# liquid-glass-vue
+# mizuui-liquid-glass-vue
 
 `<LiquidGlass>` for Vue 3. Wrap anything and it sits on a pane of real glass —
 the backdrop is refracted through a bevel, not blurred into frost.
 
 ```bash
-npm install liquid-glass-vue
+npm install mizuui-liquid-glass-vue
 ```
 
 ## Usage
@@ -13,7 +13,7 @@ Per-component:
 
 ```vue
 <script setup>
-import { LiquidGlass } from 'liquid-glass-vue'
+import { LiquidGlass } from "mizuui-liquid-glass-vue";
 </script>
 
 <template>
@@ -26,15 +26,15 @@ import { LiquidGlass } from 'liquid-glass-vue'
 Or register it globally so the tag is available everywhere:
 
 ```js
-import { createApp } from 'vue'
-import LiquidGlassPlugin from 'liquid-glass-vue'
+import { createApp } from "vue";
+import LiquidGlassPlugin from "mizuui-liquid-glass-vue";
 
-createApp(App).use(LiquidGlassPlugin).mount('#app')
+createApp(App).use(LiquidGlassPlugin).mount("#app");
 ```
 
 ## Props
 
-All [`liquid-glass-core`](../liquid-glass-core/README.md) options are exposed as
+All [`mizuui-liquid-glass-core`](../mizuui-liquid-glass-core/README.md) options are exposed as
 props: `radius`, `depth`, `strength`, `falloff`, `chromaticAberration`, `blur`,
 `saturation`, `brightness`, `specular`, `resolution`, `fallbackBlur`.
 

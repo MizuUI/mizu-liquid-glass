@@ -8,7 +8,7 @@ import {
   type ReactNode,
 } from "react";
 
-import { createLiquidGlass, defaultOptions } from "liquid-glass-core";
+import { createLiquidGlass, defaultOptions } from "mizuui-liquid-glass-core";
 
 export interface LiquidGlassHandle {
   refresh(): void;

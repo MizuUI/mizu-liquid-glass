@@ -9,7 +9,7 @@
   ],
   "scripts": {
     "dev": "npm run dev --workspace playground",
-    "build": "npm run build --workspace liquid-glass-vue",
+    "build": "npm run build --workspace mizuui-liquid-glass-vue",
     "build:playground": "npm run build --workspace playground"
   }
 }

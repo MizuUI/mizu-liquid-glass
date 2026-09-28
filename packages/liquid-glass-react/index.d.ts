@@ -8,7 +8,7 @@ import type {
 
 import type {
   LiquidGlassOptions,
-} from 'liquid-glass-core';
+} from 'mizuui-liquid-glass-core';
 
 export interface LiquidGlassProps extends LiquidGlassOptions {
   as?: ElementType;

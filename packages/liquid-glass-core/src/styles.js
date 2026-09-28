@@ -1,4 +1,4 @@
-const STYLE_ID = 'liquid-glass-core-styles'
+const STYLE_ID = 'mizuui-liquid-glass-core-styles'
 
 const CSS = `
 .liquid-glass {

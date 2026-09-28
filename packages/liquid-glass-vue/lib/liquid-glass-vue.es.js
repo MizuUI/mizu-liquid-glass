@@ -1,5 +1,5 @@
 import { ref as n, onMounted as i, watch as f, onBeforeUnmount as c, createBlock as d, openBlock as p, resolveDynamicComponent as m, withCtx as b, renderSlot as h } from "vue";
-import { defaultOptions as t, createLiquidGlass as y } from "liquid-glass-core";
+import { defaultOptions as t, createLiquidGlass as y } from "mizuui-liquid-glass-core";
 const N = {
   __name: "LiquidGlass",
   props: {

@@ -1,6 +1,6 @@
 <script setup>
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { createLiquidGlass, defaultOptions } from 'liquid-glass-core'
+import { createLiquidGlass, defaultOptions } from 'mizuui-liquid-glass-core'
 
 const props = defineProps({
   /** Element or component to render as the glass surface. */

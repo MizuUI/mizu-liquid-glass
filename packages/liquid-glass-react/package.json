@@ -27,7 +27,7 @@
   },
 
   "dependencies": {
-    "liquid-glass-core": "0.1.0"
+    "mizuui-liquid-glass-core": "0.1.0"
   },
 
   "peerDependencies": {

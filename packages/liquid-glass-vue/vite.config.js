@@ -9,16 +9,16 @@ export default defineConfig({
     lib: {
       entry: fileURLToPath(new URL('./src/index.js', import.meta.url)),
       name: 'LiquidGlassVue',
-      fileName: (format) => `liquid-glass-vue.${format}.js`,
+      fileName: (format) => `mizuui-liquid-glass-vue.${format}.js`,
       formats: ['es', 'umd'],
     },
     rollupOptions: {
-      external: ['vue', 'liquid-glass-core'],
+      external: ['vue', 'mizuui-liquid-glass-core'],
       output: {
         exports: 'named',
         globals: {
           vue: 'Vue',
-          'liquid-glass-core': 'LiquidGlassCore',
+          'mizuui-liquid-glass-core': 'LiquidGlassCore',
         },
       },
     },

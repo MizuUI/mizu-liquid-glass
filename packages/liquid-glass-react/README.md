@@ -1,16 +1,16 @@
-# liquid-glass-react
+# mizuui-liquid-glass-react
 
 `<LiquidGlass>` for React. Wrap anything and it sits on a pane of real glass —
 the backdrop is refracted through a bevel, not blurred into frost.
 
 ```bash
-npm install liquid-glass-react
+npm install mizuui-liquid-glass-react
 ```
 
 ## Usage
 
 ```tsx
-import LiquidGlass from "liquid-glass-react";
+import LiquidGlass from "mizuui-liquid-glass-react";
 
 export default function App() {
   return (
@@ -31,7 +31,7 @@ Or with a custom element:
 
 ## Props
 
-All `liquid-glass-core` options are exposed as props:
+All `mizuui-liquid-glass-core` options are exposed as props:
 
 - `radius`
 - `depth`
@@ -57,7 +57,7 @@ A ref can be used to access the component's `refresh()` method.
 
 ```tsx
 import { useRef } from "react";
-import LiquidGlass from "liquid-glass-react";
+import LiquidGlass from "mizuui-liquid-glass-react";
 
 export default function App() {
   const glassRef = useRef(null);
