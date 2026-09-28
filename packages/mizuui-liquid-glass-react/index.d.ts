@@ -1,14 +1,13 @@
-// src/index.ts
-
 import type {
-  ComponentType,
   ElementType,
   ReactNode,
+  RefAttributes,
+  ForwardRefExoticComponent,
 } from 'react';
 
 import type {
   LiquidGlassOptions,
-} from 'mizuui-liquid-glass-core';
+} from '@mizuui/liquid-glass-core';
 
 export interface LiquidGlassProps extends LiquidGlassOptions {
   as?: ElementType;
@@ -19,6 +18,10 @@ export interface LiquidGlassHandle {
   refresh(): void;
 }
 
-export declare const LiquidGlass: ComponentType<LiquidGlassProps>;
+export declare const LiquidGlass:
+  ForwardRefExoticComponent<
+    LiquidGlassProps &
+    RefAttributes<LiquidGlassHandle>
+  >;
 
 export default LiquidGlass;

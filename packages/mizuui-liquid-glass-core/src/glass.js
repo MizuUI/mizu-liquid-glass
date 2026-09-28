@@ -6,21 +6,21 @@ export const defaultOptions = {
   /** Corner radius in px. Keep in sync with any border-radius you set yourself. */
   radius: 30,
   /** Thickness of the refracting bevel in px. */
-  depth: 35,
+  depth: 30,
   /** Maximum backdrop displacement in px. This is the strength of the lensing. */
-  strength: 120,
+  strength: 25,
   /** Falloff curve of the bevel. Higher = the bend is pushed closer to the edge. */
   falloff: 2,
   /** Per-channel offset in px. Gives the prism fringe real glass has. */
   chromaticAberration: 0,
   /** Backdrop blur in px. Leave at 0 — blur is frosted glass, not liquid glass. */
-  blur: 15,
+  blur: 5,
   /** Backdrop saturation multiplier. */
-  saturation: 3,
+  saturation: 1,
   /** Backdrop brightness multiplier. */
-  brightness: 1.04,
+  brightness: 1,
   /** Specular rim intensity, 0 disables it. */
-  specular: 1,
+  specular: 0.5,
   /** Max pixel size of the generated displacement map. */
   resolution: 512,
   /** Blur used when the browser cannot run SVG filters in a backdrop-filter. */

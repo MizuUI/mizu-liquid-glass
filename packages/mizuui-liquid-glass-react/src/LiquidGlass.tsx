@@ -8,26 +8,19 @@ import {
   type ReactNode,
 } from "react";
 
-import { createLiquidGlass, defaultOptions } from "mizuui-liquid-glass-core";
+import {
+  createLiquidGlass,
+  defaultOptions,
+  type LiquidGlassOptions,
+} from "@mizuui/liquid-glass-core";
 
 export interface LiquidGlassHandle {
   refresh(): void;
 }
 
-export interface LiquidGlassProps {
+export interface LiquidGlassProps extends LiquidGlassOptions {
   /** Element or component to render as the glass surface. */
   as?: ElementType;
-  radius?: number;
-  depth?: number;
-  strength?: number;
-  falloff?: number;
-  chromaticAberration?: number;
-  blur?: number;
-  saturation?: number;
-  brightness?: number;
-  specular?: number;
-  resolution?: number;
-  fallbackBlur?: number;
   children?: ReactNode;
 }
 
@@ -50,10 +43,10 @@ const LiquidGlass = forwardRef<LiquidGlassHandle, LiquidGlassProps>(
     },
     ref,
   ) => {
-    const rootRef = useRef<HTMLElement | null>(null);
+    const rootRef = useRef<any>(null);
 
     const glassRef = useRef<{
-      update(options: unknown): void;
+      update(options: LiquidGlassOptions): void;
       refresh(): void;
       destroy(): void;
     } | null>(null);

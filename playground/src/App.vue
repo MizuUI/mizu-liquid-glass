@@ -3,11 +3,11 @@ import { reactive } from 'vue'
 
 const settings = reactive({
   radius: 30,
-  depth: 35,
-  strength: 120,
+  depth: 30,
+  strength: 25,
   chromaticAberration: 0,
-  blur: 15,
-  saturation: 3,
+  blur: 5,
+  saturation: 1,
 })
 
 const position = reactive({ x: 0, y: 0 })
@@ -33,24 +33,15 @@ function startDrag(event) {
 
 <template>
   <main>
-    <LiquidGlass
-      class="panel"
-      v-bind="settings"
-      :style="{ transform: `translate(${position.x}px, ${position.y}px)` }"
-      @pointerdown="startDrag"
-    >
+    <LiquidGlass class="panel" v-bind="settings" :style="{ transform: `translate(${position.x}px, ${position.y}px)` }"
+      @pointerdown="startDrag">
       <h1>Liquid Glass</h1>
       <p>Drag me over the background to see the refraction.</p>
 
       <label v-for="(value, key) in settings" :key="key">
         <span>{{ key }}</span>
-        <input
-          v-model.number="settings[key]"
-          type="range"
-          min="0"
-          :max="key === 'saturation' ? 3 : 120"
-          :step="key === 'saturation' ? 0.05 : 1"
-        />
+        <input v-model.number="settings[key]" type="range" min="0" :max="key === 'saturation' ? 3 : 120"
+          :step="key === 'saturation' ? 0.05 : 1" />
         <output>{{ value }}</output>
       </label>
     </LiquidGlass>
@@ -99,4 +90,3 @@ output {
   font-variant-numeric: tabular-nums;
 }
 </style>
-

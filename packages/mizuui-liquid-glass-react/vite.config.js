@@ -9,18 +9,22 @@ export default defineConfig({
             entry: fileURLToPath(
                 new URL('./src/index.ts', import.meta.url)
             ),
-            name: 'LiquidGlassReact',
+            name: 'MizuUILiquidGlassReact',
             fileName: (format) => `mizuui-liquid-glass-react.${format}.js`,
             formats: ['es', 'umd'],
         },
         rollupOptions: {
-            external: ['react', 'react-dom', 'mizuui-liquid-glass-core'],
+            external: [
+                'react',
+                'react-dom',
+                '@mizuui/liquid-glass-core'
+            ],
             output: {
                 exports: 'named',
                 globals: {
                     react: 'React',
                     'react-dom': 'ReactDOM',
-                    'mizuui-liquid-glass-core': 'LiquidGlassCore',
+                    '@mizuui/liquid-glass-core': 'LiquidGlassCore',
                 },
             },
         },

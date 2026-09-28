@@ -1,21 +1,21 @@
 {
   "name": "@mizuui/liquid-glass-vue",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "description": "A <LiquidGlass> component for Vue 3. Anything inside the tag sits on real refracting glass.",
   "type": "module",
   "license": "MIT",
-  "main": "./lib/mizuui-liquid-glass-vue.umd.js",
-  "module": "./lib/mizuui-liquid-glass-vue.es.js",
+  "main": "./dist/mizuui-liquid-glass-vue.umd.js",
+  "module": "./dist/mizuui-liquid-glass-vue.es.js",
   "types": "./index.d.ts",
   "exports": {
     ".": {
       "types": "./index.d.ts",
-      "import": "./lib/mizuui-liquid-glass-vue.es.js",
-      "require": "./lib/mizuui-liquid-glass-vue.umd.js"
+      "import": "./dist/mizuui-liquid-glass-vue.es.js",
+      "require": "./dist/mizuui-liquid-glass-vue.umd.js"
     }
   },
   "files": [
-    "lib",
+    "dist",
     "index.d.ts",
     "README.md"
   ],
@@ -23,7 +23,7 @@
     "build": "vite build"
   },
   "dependencies": {
-    "@mizuui/liquid-glass-core": "0.1.0"
+    "@mizuui/liquid-glass-core": "^0.1.0"
   },
   "peerDependencies": {
     "vue": "^3.4.0"
