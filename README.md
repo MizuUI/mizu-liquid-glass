@@ -1,223 +1,322 @@
-# Publishing mizuui-liquid-glass-core, mizuui-liquid-glass-vue and mizuui-liquid-glass-react
+# MizuUI Liquid Glass Publishing Process
 
-You should publish THREE separate npm packages.
-
-Consumers should be able to install only what they need:
-
-npm install mizuui-mizuui-liquid-glass-core
-npm install mizuui-mizuui-liquid-glass-vue
-npm install mizuui-mizuui-liquid-glass-react
+This is the process that worked for publishing the Liquid Glass packages to npm.
 
 ---
 
-## STEP 1 - BUILD ORDER
+## PACKAGE STRUCTURE
 
-Build in this order:
+packages/
+├── mizuui-liquid-glass-core
+├── mizuui-liquid-glass-vue
+└── mizuui-liquid-glass-react
 
-1. mizuui-liquid-glass-core
-2. mizuui-liquid-glass-vue
-3. mizuui-liquid-glass-react
+Publish order:
 
-The wrappers depend on the core package.
+1. Core
+2. Vue
+3. React
+
+Vue and React depend on Core.
 
 ---
 
-## STEP 2 - ROOT WORKSPACE PACKAGE.JSON
+## STEP 1 - CORE PACKAGE
 
-At the repo root:
+Update package name:
 
 {
-"private": true,
-"workspaces": [
-"packages/*",
-"playground"
-]
+"name": "@mizuui/liquid-glass-core"
 }
 
----
+The core package does NOT currently have a build step.
 
-## STEP 3 - BUILD CORE
+Its package.json exports source files directly:
 
-cd packages/mizuui-liquid-glass-core
+{
+"main": "./src/index.js",
+"module": "./src/index.js"
+}
 
-npm version patch
+Therefore do NOT run:
 
 npm run build
 
-Verify:
+unless a build script has been added later.
 
-dist/
-├── index.js
-├── index.cjs
-└── index.d.ts
+---
+
+## STEP 2 - VERIFY PACKAGE CONTENTS
+
+From:
+
+packages/mizuui-liquid-glass-core
+
+Run:
+
+npm pack --dry-run
+
+This should show the files npm intends to publish.
+
+---
+
+## STEP 3 - LOGIN TO NPM
+
+Check current account:
+
+npm whoami
+
+If needed:
+
+npm login
 
 ---
 
 ## STEP 4 - PUBLISH CORE
 
-Login once:
+From:
 
-npm login
+packages/mizuui-liquid-glass-core
 
-Check who you are:
-
-npm whoami
-
-Publish:
+Run:
 
 npm publish --access public
 
-Result:
+If successful:
 
-https://www.npmjs.com/package/mizuui-liquid-glass-core
+https://www.npmjs.com/package/@mizuui/liquid-glass-core
 
 ---
 
 ## STEP 5 - UPDATE VUE PACKAGE
 
-packages/mizuui-liquid-glass-vue/package.json
+package.json
 
-Replace:
-
-"dependencies": {
-"mizuui-liquid-glass-core": "0.1.0"
-}
-
-With:
+{
+"name": "@mizuui/liquid-glass-vue",
 
 "dependencies": {
-"mizuui-liquid-glass-core": "^0.1.0"
+"@mizuui/liquid-glass-core": "^0.1.0"
+}
 }
 
-Build:
+Update imports:
 
-cd packages/mizuui-liquid-glass-vue
+FROM
 
-npm install
+import {
+createLiquidGlass,
+defaultOptions
+} from 'liquid-glass-core'
 
-npm run build
+TO
 
-Verify:
-
-dist/
-├── mizuui-liquid-glass-vue.es.js
-├── mizuui-liquid-glass-vue.umd.js
-└── index.d.ts
+import {
+createLiquidGlass,
+defaultOptions
+} from '@mizuui/liquid-glass-core'
 
 ---
 
-## STEP 6 - PUBLISH VUE PACKAGE
+## STEP 6 - BUILD VUE PACKAGE
+
+From:
+
+packages/mizuui-liquid-glass-vue
+
+Install dependencies:
+
+npm install
+
+Build:
+
+npm run build
+
+Verify dist folder exists.
+
+Example:
+
+dist/
+├── liquid-glass-vue.es.js
+└── liquid-glass-vue.umd.js
+
+---
+
+## STEP 7 - PUBLISH VUE PACKAGE
 
 npm publish --access public
 
 Result:
 
-https://www.npmjs.com/package/mizuui-liquid-glass-vue
+https://www.npmjs.com/package/@mizuui/liquid-glass-vue
 
 ---
 
-## STEP 7 - UPDATE REACT PACKAGE
+## STEP 8 - UPDATE REACT PACKAGE
 
-packages/mizuui-liquid-glass-react/package.json
+package.json
 
-Replace:
-
-"dependencies": {
-"mizuui-liquid-glass-core": "0.1.0"
-}
-
-With:
+{
+"name": "@mizuui/liquid-glass-react",
 
 "dependencies": {
-"mizuui-liquid-glass-core": "^0.1.0"
-}
-
-Ensure:
+"@mizuui/liquid-glass-core": "^0.1.0"
+},
 
 "peerDependencies": {
 "react": "^19.0.0",
 "react-dom": "^19.0.0"
 }
+}
 
-Build:
+Update imports:
 
-cd packages/mizuui-liquid-glass-react
+FROM
 
-npm install
+import {
+createLiquidGlass,
+defaultOptions
+} from 'liquid-glass-core';
 
-npm run build
+TO
 
-Verify:
-
-dist/
-├── mizuui-liquid-glass-react.es.js
-├── mizuui-liquid-glass-react.umd.js
-└── index.d.ts
+import {
+createLiquidGlass,
+defaultOptions
+} from '@mizuui/liquid-glass-core';
 
 ---
 
-## STEP 8 - PUBLISH REACT PACKAGE
+## STEP 9 - REACT DEVELOPMENT DEPENDENCIES
+
+React must exist in devDependencies for local development.
+
+{
+"devDependencies": {
+"react": "^19.0.0",
+"react-dom": "^19.0.0",
+"@types/react": "^19.0.0",
+"@types/react-dom": "^19.0.0",
+"@vitejs/plugin-react": "^5.0.0",
+"typescript": "^5.0.0",
+"vite": "^7.0.0"
+}
+}
+
+Without this you will see:
+
+Cannot find module 'react'
+
+---
+
+## STEP 10 - BUILD REACT PACKAGE
+
+From:
+
+packages/mizuui-liquid-glass-react
+
+Install dependencies:
+
+npm install
+
+Build:
+
+npm run build
+
+Verify dist folder exists.
+
+---
+
+## STEP 11 - PUBLISH REACT PACKAGE
 
 npm publish --access public
 
 Result:
 
-https://www.npmjs.com/package/mizuui-liquid-glass-react
+https://www.npmjs.com/package/@mizuui/liquid-glass-react
 
 ---
 
-## STEP 9 - TEST FROM A CLEAN PROJECT
+## IMPORTANT LESSONS LEARNED
+
+1. npm version patch is NOT required for first publish.
+
+2. npm version patch successfully increments the version,
+   but can trigger workspace dependency resolution afterwards.
+
+3. The original issue was caused by package references
+   still pointing at:
+
+   liquid-glass-core
+
+   instead of:
+
+   @mizuui/liquid-glass-core
+
+4. The core package currently has NO build script.
+
+   Therefore:
+
+   npm run build
+
+   fails with:
+
+   Missing script: "build"
+
+   which is expected.
+
+5. npm pack --dry-run is the safest way to verify
+   package contents before publishing.
+
+---
+
+## FINAL PACKAGE NAMES
+
+@mizuui/liquid-glass-core
+
+@mizuui/liquid-glass-vue
+
+@mizuui/liquid-glass-react
+
+---
+
+## CONSUMER INSTALLS
 
 Vue:
 
-npm create vue@latest test-vue
-cd test-vue
-
-npm install mizuui-liquid-glass-vue
+npm install @mizuui/liquid-glass-vue
 
 React:
 
-npm create vite@latest test-react -- --template react-ts
-cd test-react
+npm install @mizuui/liquid-glass-react
 
-npm install mizuui-liquid-glass-react
+Core:
 
-If both install and run correctly, your packages are good.
-
----
-
-## STEP 10 - FUTURE RELEASES
-
-When changing ONLY core:
-
-cd packages/mizuui-liquid-glass-core
-
-npm version patch
-npm run build
-npm publish
-
-Then update wrappers:
-
-mizuui-liquid-glass-vue:
-mizuui-liquid-glass-core -> ^NEW_VERSION
-
-mizuui-liquid-glass-react:
-mizuui-liquid-glass-core -> ^NEW_VERSION
-
-Rebuild and republish both wrappers.
+npm install @mizuui/liquid-glass-core
 
 ---
 
-## RECOMMENDED FIRST RELEASE
+## RELEASE PROCESS FOR FUTURE CHANGES
 
-mizuui-liquid-glass-core 0.1.0
-mizuui-liquid-glass-vue 0.1.0
-mizuui-liquid-glass-react 0.1.0
+Core Changes:
 
-Publish in that order:
+1. Update code
+2. npm version patch
+3. npm publish --access public
 
-1. mizuui-liquid-glass-core
-2. mizuui-liquid-glass-vue
-3. mizuui-liquid-glass-react
+Vue Changes:
 
-That is the standard npm approach for a shared core with framework-specific wrappers.
+1. Update code
+2. npm run build
+3. npm version patch
+4. npm publish --access public
+
+React Changes:
+
+1. Update code
+2. npm run build
+3. npm version patch
+4. npm publish --access public
+
+Always publish Core before publishing Vue or React
+if they depend on a newer Core version.
