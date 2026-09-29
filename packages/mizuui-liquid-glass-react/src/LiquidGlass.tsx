@@ -39,6 +39,7 @@ const LiquidGlass = forwardRef<LiquidGlassHandle, LiquidGlassProps>(
       specular = defaultOptions.specular,
       resolution = defaultOptions.resolution,
       fallbackBlur = defaultOptions.fallbackBlur,
+      shadow = defaultOptions.shadow,
       children,
     },
     ref,
@@ -64,6 +65,7 @@ const LiquidGlass = forwardRef<LiquidGlassHandle, LiquidGlassProps>(
         specular,
         resolution,
         fallbackBlur,
+        shadow,
       }),
       [
         radius,
@@ -77,6 +79,7 @@ const LiquidGlass = forwardRef<LiquidGlassHandle, LiquidGlassProps>(
         specular,
         resolution,
         fallbackBlur,
+        shadow,
       ],
     );
 

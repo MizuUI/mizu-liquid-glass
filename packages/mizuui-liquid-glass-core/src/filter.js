@@ -56,7 +56,7 @@ export function createGlassFilter(id) {
 
       const image = el('feImage', {
         result: 'map',
-        // preserveAspectRatio: 'none',
+        preserveAspectRatio: 'none',
         x: '0',
         y: '0',
         width: String(map.displayWidth),

@@ -8,6 +8,7 @@ const CSS = `
   -webkit-backdrop-filter: var(--lg-backdrop, none);
   backdrop-filter: var(--lg-backdrop, none);
   transform: translateZ(0);
+  box-shadow: var(--lg-shadow, none);
 }
 
 .liquid-glass::after {

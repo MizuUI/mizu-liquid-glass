@@ -16,6 +16,7 @@ const props = defineProps({
   specular: { type: Number, default: defaultOptions.specular },
   resolution: { type: Number, default: defaultOptions.resolution },
   fallbackBlur: { type: Number, default: defaultOptions.fallbackBlur },
+  shadow: { type: Boolean, default: defaultOptions.shadow },
 })
 
 const root = ref(null)
@@ -33,6 +34,7 @@ const options = () => ({
   specular: props.specular,
   resolution: props.resolution,
   fallbackBlur: props.fallbackBlur,
+  shadow: props.shadow,
 })
 
 onMounted(() => {

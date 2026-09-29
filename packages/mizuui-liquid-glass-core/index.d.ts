@@ -10,6 +10,7 @@ export interface LiquidGlassOptions {
   specular?: number
   resolution?: number
   fallbackBlur?: number
+  shadow?: boolean
 }
 
 export interface LiquidGlassInstance {
