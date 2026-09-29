@@ -1,42 +1,42 @@
-import { ref as E, onMounted as R, watch as _, onBeforeUnmount as F, createBlock as H, openBlock as I, resolveDynamicComponent as P, withCtx as z, renderSlot as O } from "vue";
+import { ref as E, onMounted as P, watch as R, onBeforeUnmount as _, createBlock as F, openBlock as H, resolveDynamicComponent as I, withCtx as z, renderSlot as O } from "vue";
 const y = (e, r, t) => e < r ? r : e > t ? t : e;
-function T(e, r, t, s, a) {
-  const p = Math.abs(e) - (t - a), n = Math.abs(r) - (s - a), l = Math.max(p, 0), c = Math.max(n, 0), i = Math.hypot(l, c), u = Math.min(Math.max(p, n), 0) + i - a, o = e < 0 ? -1 : 1, d = r < 0 ? -1 : 1;
+function T(e, r, t, n, a) {
+  const f = Math.abs(e) - (t - a), s = Math.abs(r) - (n - a), i = Math.max(f, 0), c = Math.max(s, 0), l = Math.hypot(i, c), u = Math.min(Math.max(f, s), 0) + l - a, o = e < 0 ? -1 : 1, d = r < 0 ? -1 : 1;
   let h, g;
-  return i > 0 ? (h = o * l / i, g = d * c / i) : p > n ? (h = o, g = 0) : (h = 0, g = d), { distance: u, nx: h, ny: g };
+  return l > 0 ? (h = o * i / l, g = d * c / l) : f > s ? (h = o, g = 0) : (h = 0, g = d), { distance: u, nx: h, ny: g };
 }
 function j({
   width: e,
   height: r,
   radius: t = 24,
-  depth: s = 8,
+  depth: n = 8,
   falloff: a = 2,
-  resolution: p = 512
+  resolution: f = 512
 }) {
-  const n = Math.min(1, p / Math.max(e, r, 1)), l = Math.max(1, Math.round(e * n)), c = Math.max(1, Math.round(r * n)), i = document.createElement("canvas");
-  i.width = l, i.height = c;
-  const u = i.getContext("2d"), o = u.createImageData(l, c), d = o.data, h = l / 2, g = c / 2, N = y(t * n, 0, Math.min(h, g)), B = y(s * n, 0.5, Math.min(h, g)), A = Math.max(0.1, a);
+  const s = Math.min(1, f / Math.max(e, r, 1)), i = Math.max(1, Math.round(e * s)), c = Math.max(1, Math.round(r * s)), l = document.createElement("canvas");
+  l.width = i, l.height = c;
+  const u = l.getContext("2d"), o = u.createImageData(i, c), d = o.data, h = i / 2, g = c / 2, B = y(t * s, 0, Math.min(h, g)), N = y(n * s, 0.5, Math.min(h, g)), A = Math.max(0.1, a);
   for (let x = 0; x < c; x++)
-    for (let v = 0; v < l; v++) {
-      const $ = v + 0.5 - h, q = x + 0.5 - g, { distance: C, nx: G, ny: L } = T($, q, h, g, N);
-      let S = 0;
-      if (C < 0) {
-        const D = -C;
-        S = Math.pow(1 - y(D / B, 0, 1), A);
+    for (let v = 0; v < i; v++) {
+      const $ = v + 0.5 - h, q = x + 0.5 - g, { distance: S, nx: G, ny: L } = T($, q, h, g, B);
+      let k = 0;
+      if (S < 0) {
+        const D = -S;
+        k = Math.pow(1 - y(D / N, 0, 1), A);
       }
-      const k = (x * l + v) * 4;
-      d[k] = y(Math.round(128 + G * S * 127), 0, 255), d[k + 1] = y(Math.round(128 + L * S * 127), 0, 255), d[k + 2] = 128, d[k + 3] = 255;
+      const w = (x * i + v) * 4;
+      d[w] = y(Math.round(128 + G * k * 127), 0, 255), d[w + 1] = y(Math.round(128 + L * k * 127), 0, 255), d[w + 2] = 128, d[w + 3] = 255;
     }
-  return u.putImageData(o, 0, 0), { href: i.toDataURL(), width: l, height: c };
+  return u.putImageData(o, 0, 0), { href: l.toDataURL(), width: i, height: c };
 }
-const w = "http://www.w3.org/2000/svg", U = "http://www.w3.org/1999/xlink";
+const M = "http://www.w3.org/2000/svg", U = "http://www.w3.org/1999/xlink";
 let b = null;
 function W() {
-  return b && b.isConnected || (b = document.createElementNS(w, "svg"), b.setAttribute("aria-hidden", "true"), b.setAttribute("focusable", "false"), b.dataset.liquidGlass = "filters", b.style.cssText = "position:absolute;width:0;height:0;overflow:hidden;pointer-events:none;", document.body.appendChild(b)), b;
+  return b && b.isConnected || (b = document.createElementNS(M, "svg"), b.setAttribute("aria-hidden", "true"), b.setAttribute("focusable", "false"), b.dataset.liquidGlass = "filters", b.style.cssText = "position:absolute;width:0;height:0;overflow:hidden;pointer-events:none;", document.body.appendChild(b)), b;
 }
 function m(e, r) {
-  const t = document.createElementNS(w, e);
-  for (const s in r) t.setAttribute(s, r[s]);
+  const t = document.createElementNS(M, e);
+  for (const n in r) t.setAttribute(n, r[n]);
   return t;
 }
 function K(e, r) {
@@ -57,9 +57,9 @@ function V(e) {
   });
   return W().appendChild(r), {
     url: `url(#${e})`,
-    update({ map: t, scale: s, aberration: a, blur: p }) {
+    update({ map: t, scale: n, aberration: a, blur: f }) {
       r.replaceChildren();
-      const n = m("feImage", {
+      const s = m("feImage", {
         result: "map",
         preserveAspectRatio: "none",
         x: "0",
@@ -67,22 +67,22 @@ function V(e) {
         width: String(t.displayWidth),
         height: String(t.displayHeight)
       });
-      n.setAttribute("href", t.href), n.setAttributeNS(U, "xlink:href", t.href), r.appendChild(n);
-      const l = (i, u) => m("feDisplacementMap", {
+      s.setAttribute("href", t.href), s.setAttributeNS(U, "xlink:href", t.href), r.appendChild(s);
+      const i = (l, u) => m("feDisplacementMap", {
         in: "SourceGraphic",
         in2: "map",
-        scale: String(i),
+        scale: String(l),
         xChannelSelector: "R",
         yChannelSelector: "G",
         result: u
       });
       let c = "refracted";
       a > 0 ? ([
-        ["r", s + a],
-        ["g", s],
-        ["b", s - a]
+        ["r", n + a],
+        ["g", n],
+        ["b", n - a]
       ].forEach(([u, o], d) => {
-        r.appendChild(l(o, `pass-${u}`)), r.appendChild(
+        r.appendChild(i(o, `pass-${u}`)), r.appendChild(
           m("feColorMatrix", {
             in: `pass-${u}`,
             type: "matrix",
@@ -108,8 +108,8 @@ function V(e) {
           k3: "1",
           result: "refracted"
         })
-      )) : r.appendChild(l(s, "refracted")), p > 0 && (r.appendChild(
-        m("feGaussianBlur", { in: c, stdDeviation: String(p), result: "blurred" })
+      )) : r.appendChild(i(n, "refracted")), f > 0 && (r.appendChild(
+        m("feGaussianBlur", { in: c, stdDeviation: String(f), result: "blurred" })
       ), c = "blurred");
     },
     destroy() {
@@ -117,7 +117,7 @@ function V(e) {
     }
   };
 }
-const M = "mizuui-liquid-glass-core-styles", X = `
+const C = "mizuui-liquid-glass-core-styles", X = `
 .liquid-glass {
   position: relative;
   isolation: isolate;
@@ -125,6 +125,7 @@ const M = "mizuui-liquid-glass-core-styles", X = `
   -webkit-backdrop-filter: var(--lg-backdrop, none);
   backdrop-filter: var(--lg-backdrop, none);
   transform: translateZ(0);
+  box-shadow: var(--lg-shadow, none);
 }
 
 .liquid-glass::after {
@@ -141,33 +142,35 @@ const M = "mizuui-liquid-glass-core-styles", X = `
 }
 `;
 function Y() {
-  if (typeof document > "u" || document.getElementById(M)) return;
+  if (typeof document > "u" || document.getElementById(C)) return;
   const e = document.createElement("style");
-  e.id = M, e.textContent = X, document.head.appendChild(e);
+  e.id = C, e.textContent = X, document.head.appendChild(e);
 }
-const f = {
+const p = {
   /** Corner radius in px. Keep in sync with any border-radius you set yourself. */
   radius: 30,
   /** Thickness of the refracting bevel in px. */
-  depth: 35,
+  depth: 100,
   /** Maximum backdrop displacement in px. This is the strength of the lensing. */
-  strength: 120,
+  strength: 15,
   /** Falloff curve of the bevel. Higher = the bend is pushed closer to the edge. */
   falloff: 2,
   /** Per-channel offset in px. Gives the prism fringe real glass has. */
   chromaticAberration: 0,
   /** Backdrop blur in px. Leave at 0 — blur is frosted glass, not liquid glass. */
-  blur: 15,
+  blur: 3,
   /** Backdrop saturation multiplier. */
-  saturation: 3,
+  saturation: 1,
   /** Backdrop brightness multiplier. */
-  brightness: 1.04,
+  brightness: 1,
   /** Specular rim intensity, 0 disables it. */
-  specular: 1,
+  specular: 0.2,
   /** Max pixel size of the generated displacement map. */
   resolution: 512,
   /** Blur used when the browser cannot run SVG filters in a backdrop-filter. */
-  fallbackBlur: 8
+  fallbackBlur: 8,
+  /** Whether to show a shadow around the glass pane. */
+  shadow: !0
 };
 let Z = 0;
 function J() {
@@ -175,15 +178,18 @@ function J() {
 }
 function Q(e, r = {}) {
   Y();
-  let t = { ...f, ...r }, s = !1, a = 0;
-  const n = J() ? V(`liquid-glass-${++Z}`) : null;
+  let t = { ...p, ...r }, n = !1, a = 0;
+  const s = J() ? V(`liquid-glass-${++Z}`) : null;
   e.classList.add("liquid-glass");
-  function l() {
+  function i() {
     const o = [];
-    t.brightness !== 1 && o.push(`brightness(${t.brightness})`), t.saturation !== 1 && o.push(`saturate(${t.saturation})`), n ? (t.blur > 0 && o.push(`blur(${t.blur}px)`), o.push(n.url)) : t.fallbackBlur > 0 && o.push(`blur(${t.fallbackBlur}px)`), e.style.setProperty("--lg-backdrop", o.join(" ") || "none"), e.style.setProperty("--lg-radius", `${t.radius}px`), e.style.setProperty("--lg-specular", String(t.specular));
+    t.brightness !== 1 && o.push(`brightness(${t.brightness})`), t.saturation !== 1 && o.push(`saturate(${t.saturation})`), s ? (t.blur > 0 && o.push(`blur(${t.blur}px)`), o.push(s.url)) : t.fallbackBlur > 0 && o.push(`blur(${t.fallbackBlur}px)`), e.style.setProperty("--lg-backdrop", o.join(" ") || "none"), e.style.setProperty("--lg-radius", `${t.radius}px`), e.style.setProperty("--lg-specular", String(t.specular)), e.style.setProperty(
+      "--lg-shadow",
+      t.shadow ? "0 0 40px rgba(8, 7, 16, 0.6)" : "none"
+    );
   }
   function c() {
-    if (a = 0, s || !n) return;
+    if (a = 0, n || !s) return;
     const { width: o, height: d } = e.getBoundingClientRect();
     if (o < 1 || d < 1) return;
     const h = j({
@@ -194,27 +200,27 @@ function Q(e, r = {}) {
       falloff: t.falloff,
       resolution: t.resolution
     });
-    n.update({
+    s.update({
       map: { ...h, displayWidth: o, displayHeight: d },
       scale: t.strength,
       aberration: t.chromaticAberration,
       blur: 0
     });
   }
-  function i() {
-    s || a || (a = requestAnimationFrame(c));
+  function l() {
+    n || a || (a = requestAnimationFrame(c));
   }
-  const u = typeof ResizeObserver < "u" ? new ResizeObserver(i) : null;
-  return u?.observe(e), l(), i(), {
+  const u = typeof ResizeObserver < "u" ? new ResizeObserver(l) : null;
+  return u?.observe(e), i(), l(), {
     get options() {
       return { ...t };
     },
     update(o = {}) {
-      t = { ...t, ...o }, l(), i();
+      t = { ...t, ...o }, i(), l();
     },
-    refresh: i,
+    refresh: l,
     destroy() {
-      s || (s = !0, a && cancelAnimationFrame(a), u?.disconnect(), n?.destroy(), e.classList.remove("liquid-glass"), e.style.removeProperty("--lg-backdrop"), e.style.removeProperty("--lg-radius"), e.style.removeProperty("--lg-specular"));
+      n || (n = !0, a && cancelAnimationFrame(a), u?.disconnect(), s?.destroy(), e.classList.remove("liquid-glass"), e.style.removeProperty("--lg-backdrop"), e.style.removeProperty("--lg-radius"), e.style.removeProperty("--lg-specular"), e.style.removeProperty("--lg-shadow"));
     }
   };
 }
@@ -223,22 +229,23 @@ const tt = {
   props: {
     /** Element or component to render as the glass surface. */
     as: { type: [String, Object], default: "div" },
-    radius: { type: Number, default: f.radius },
-    depth: { type: Number, default: f.depth },
-    strength: { type: Number, default: f.strength },
-    falloff: { type: Number, default: f.falloff },
-    chromaticAberration: { type: Number, default: f.chromaticAberration },
-    blur: { type: Number, default: f.blur },
-    saturation: { type: Number, default: f.saturation },
-    brightness: { type: Number, default: f.brightness },
-    specular: { type: Number, default: f.specular },
-    resolution: { type: Number, default: f.resolution },
-    fallbackBlur: { type: Number, default: f.fallbackBlur }
+    radius: { type: Number, default: p.radius },
+    depth: { type: Number, default: p.depth },
+    strength: { type: Number, default: p.strength },
+    falloff: { type: Number, default: p.falloff },
+    chromaticAberration: { type: Number, default: p.chromaticAberration },
+    blur: { type: Number, default: p.blur },
+    saturation: { type: Number, default: p.saturation },
+    brightness: { type: Number, default: p.brightness },
+    specular: { type: Number, default: p.specular },
+    resolution: { type: Number, default: p.resolution },
+    fallbackBlur: { type: Number, default: p.fallbackBlur },
+    shadow: { type: Boolean, default: p.shadow }
   },
   setup(e, { expose: r }) {
-    const t = e, s = E(null);
+    const t = e, n = E(null);
     let a = null;
-    const p = () => ({
+    const f = () => ({
       radius: t.radius,
       depth: t.depth,
       strength: t.strength,
@@ -249,21 +256,22 @@ const tt = {
       brightness: t.brightness,
       specular: t.specular,
       resolution: t.resolution,
-      fallbackBlur: t.fallbackBlur
+      fallbackBlur: t.fallbackBlur,
+      shadow: t.shadow
     });
-    return R(() => {
-      const n = s.value instanceof HTMLElement ? s.value : s.value?.$el;
-      n instanceof HTMLElement && (a = Q(n, p()));
-    }), _(p, (n) => a?.update(n)), F(() => {
+    return P(() => {
+      const s = n.value instanceof HTMLElement ? n.value : n.value?.$el;
+      s instanceof HTMLElement && (a = Q(s, f()));
+    }), R(f, (s) => a?.update(s)), _(() => {
       a?.destroy(), a = null;
     }), r({
       refresh: () => a?.refresh()
-    }), (n, l) => (I(), H(P(e.as), {
+    }), (s, i) => (H(), F(I(e.as), {
       ref_key: "root",
-      ref: s
+      ref: n
     }, {
       default: z(() => [
-        O(n.$slots, "default")
+        O(s.$slots, "default")
       ]),
       _: 3
     }, 512));

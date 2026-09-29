@@ -44,6 +44,7 @@ All `mizuui-liquid-glass-core` options are exposed as props:
 - `specular`
 - `resolution`
 - `fallbackBlur`
+- `shadow`
 
 ### Additional Props
 

@@ -1,6 +1,6 @@
-import ne, { forwardRef as ae, useRef as W, useMemo as oe, useEffect as q, useImperativeHandle as se } from "react";
+import ne, { forwardRef as ae, useRef as q, useMemo as oe, useEffect as D, useImperativeHandle as se } from "react";
 import { defaultOptions as u, createLiquidGlass as ue } from "@mizuui/liquid-glass-core";
-var j = { exports: {} }, A = {};
+var h = { exports: {} }, A = {};
 /**
  * @license React
  * react-jsx-runtime.production.js
@@ -10,27 +10,27 @@ var j = { exports: {} }, A = {};
  * This source code is licensed under the MIT license found in the
  * LICENSE file in the root directory of this source tree.
  */
-var D;
+var U;
 function le() {
-  if (D) return A;
-  D = 1;
-  var l = Symbol.for("react.transitional.element"), _ = Symbol.for("react.fragment");
-  function i(f, o, s) {
-    var m = null;
-    if (s !== void 0 && (m = "" + s), o.key !== void 0 && (m = "" + o.key), "key" in o) {
+  if (U) return A;
+  U = 1;
+  var l = Symbol.for("react.transitional.element"), R = Symbol.for("react.fragment");
+  function f(m, o, s) {
+    var d = null;
+    if (s !== void 0 && (d = "" + s), o.key !== void 0 && (d = "" + o.key), "key" in o) {
       s = {};
-      for (var d in o)
-        d !== "key" && (s[d] = o[d]);
+      for (var E in o)
+        E !== "key" && (s[E] = o[E]);
     } else s = o;
     return o = s.ref, {
       $$typeof: l,
-      type: f,
-      key: m,
+      type: m,
+      key: d,
       ref: o !== void 0 ? o : null,
       props: s
     };
   }
-  return A.Fragment = _, A.jsx = i, A.jsxs = i, A;
+  return A.Fragment = R, A.jsx = f, A.jsxs = f, A;
 }
 var w = {};
 /**
@@ -42,20 +42,20 @@ var w = {};
  * This source code is licensed under the MIT license found in the
  * LICENSE file in the root directory of this source tree.
  */
-var U;
+var G;
 function ce() {
-  return U || (U = 1, process.env.NODE_ENV !== "production" && function() {
+  return G || (G = 1, process.env.NODE_ENV !== "production" && function() {
     function l(e) {
       if (e == null) return null;
       if (typeof e == "function")
         return e.$$typeof === ee ? null : e.displayName || e.name || null;
       if (typeof e == "string") return e;
       switch (e) {
-        case v:
+        case c:
           return "Fragment";
-        case J:
+        case j:
           return "Profiler";
-        case x:
+        case O:
           return "StrictMode";
         case H:
           return "Suspense";
@@ -70,7 +70,7 @@ function ce() {
         switch (typeof e.tag == "number" && console.error(
           "Received an unexpected object in getComponentNameFromType(). This is likely a bug in React. Please file an issue."
         ), e.$$typeof) {
-          case R:
+          case x:
             return "Portal";
           case z:
             return e.displayName || "Context";
@@ -81,7 +81,7 @@ function ce() {
             return e = e.displayName, e || (e = r.displayName || r.name || "", e = e !== "" ? "ForwardRef(" + e + ")" : "ForwardRef"), e;
           case Z:
             return r = e.displayName || null, r !== null ? r : l(e.type) || "Memo";
-          case h:
+          case g:
             r = e._payload, e = e._init;
             try {
               return l(e(r));
@@ -90,12 +90,12 @@ function ce() {
         }
       return null;
     }
-    function _(e) {
+    function R(e) {
       return "" + e;
     }
-    function i(e) {
+    function f(e) {
       try {
-        _(e);
+        R(e);
         var r = !1;
       } catch {
         r = !0;
@@ -107,12 +107,12 @@ function ce() {
           r,
           "The provided key is an unsupported type %s. This value must be coerced to a string before using it here.",
           n
-        ), _(e);
+        ), R(e);
       }
     }
-    function f(e) {
-      if (e === v) return "<>";
-      if (typeof e == "object" && e !== null && e.$$typeof === h)
+    function m(e) {
+      if (e === c) return "<>";
+      if (typeof e == "object" && e !== null && e.$$typeof === g)
         return "<...>";
       try {
         var r = l(e);
@@ -122,22 +122,22 @@ function ce() {
       }
     }
     function o() {
-      var e = g.A;
+      var e = N.A;
       return e === null ? null : e.getOwner();
     }
     function s() {
       return Error("react-stack-top-frame");
     }
-    function m(e) {
-      if (L.call(e, "key")) {
+    function d(e) {
+      if (Y.call(e, "key")) {
         var r = Object.getOwnPropertyDescriptor(e, "key").get;
         if (r && r.isReactWarning) return !1;
       }
       return e.key !== void 0;
     }
-    function d(e, r) {
+    function E(e, r) {
       function t() {
-        Y || (Y = !0, console.error(
+        I || (I = !0, console.error(
           "%s: `key` is not a prop. Trying to access it will result in `undefined` being returned. If you need to access the same value within the child component, you should pass it as a different prop. (https://react.dev/link/special-props)",
           r
         ));
@@ -149,14 +149,14 @@ function ce() {
     }
     function y() {
       var e = l(this.type);
-      return I[e] || (I[e] = !0, console.error(
+      return $[e] || ($[e] = !0, console.error(
         "Accessing element.ref was removed in React 19. ref is now a regular prop. It will be removed from the JSX Element type in a future release."
       )), e = this.props.ref, e !== void 0 ? e : null;
     }
-    function P(e, r, t, n, E, c) {
+    function P(e, r, t, n, _, i) {
       var a = t.ref;
       return e = {
-        $$typeof: O,
+        $$typeof: S,
         type: e,
         key: r,
         props: t,
@@ -178,33 +178,33 @@ function ce() {
         configurable: !1,
         enumerable: !1,
         writable: !0,
-        value: E
+        value: _
       }), Object.defineProperty(e, "_debugTask", {
         configurable: !1,
         enumerable: !1,
         writable: !0,
-        value: c
+        value: i
       }), Object.freeze && (Object.freeze(e.props), Object.freeze(e)), e;
     }
-    function b(e, r, t, n, E, c) {
+    function p(e, r, t, n, _, i) {
       var a = r.children;
       if (a !== void 0)
         if (n)
           if (re(a)) {
             for (n = 0; n < a.length; n++)
-              k(a[n]);
+              b(a[n]);
             Object.freeze && Object.freeze(a);
           } else
             console.error(
               "React.jsx: Static children should always be an array. You are likely explicitly calling React.jsxs or React.jsxDEV. Use the Babel transform instead."
             );
-        else k(a);
-      if (L.call(r, "key")) {
+        else b(a);
+      if (Y.call(r, "key")) {
         a = l(e);
-        var p = Object.keys(r).filter(function(te) {
+        var T = Object.keys(r).filter(function(te) {
           return te !== "key";
         });
-        n = 0 < p.length ? "{key: someKey, " + p.join(": ..., ") + ": ...}" : "{key: someKey}", M[a + n] || (p = 0 < p.length ? "{" + p.join(": ..., ") + ": ...}" : "{}", console.error(
+        n = 0 < T.length ? "{key: someKey, " + T.join(": ..., ") + ": ...}" : "{key: someKey}", W[a + n] || (T = 0 < T.length ? "{" + T.join(": ..., ") + ": ...}" : "{}", console.error(
           `A props object containing a "key" prop is being spread into JSX:
   let props = %s;
   <%s {...props} />
@@ -213,16 +213,16 @@ React keys must be passed directly to JSX without using spread:
   <%s key={someKey} {...props} />`,
           n,
           a,
-          p,
+          T,
           a
-        ), M[a + n] = !0);
+        ), W[a + n] = !0);
       }
-      if (a = null, t !== void 0 && (i(t), a = "" + t), m(r) && (i(r.key), a = "" + r.key), "key" in r) {
+      if (a = null, t !== void 0 && (f(t), a = "" + t), d(r) && (f(r.key), a = "" + r.key), "key" in r) {
         t = {};
-        for (var C in r)
-          C !== "key" && (t[C] = r[C]);
+        for (var L in r)
+          L !== "key" && (t[L] = r[L]);
       } else t = r;
-      return a && d(
+      return a && E(
         t,
         typeof e == "function" ? e.displayName || e.name || "Unknown" : e
       ), P(
@@ -230,128 +230,131 @@ React keys must be passed directly to JSX without using spread:
         a,
         t,
         o(),
-        E,
-        c
+        _,
+        i
       );
     }
+    function b(e) {
+      k(e) ? e._store && (e._store.validated = 1) : typeof e == "object" && e !== null && e.$$typeof === g && (e._payload.status === "fulfilled" ? k(e._payload.value) && e._payload.value._store && (e._payload.value._store.validated = 1) : e._store && (e._store.validated = 1));
+    }
     function k(e) {
-      S(e) ? e._store && (e._store.validated = 1) : typeof e == "object" && e !== null && e.$$typeof === h && (e._payload.status === "fulfilled" ? S(e._payload.value) && e._payload.value._store && (e._payload.value._store.validated = 1) : e._store && (e._store.validated = 1));
+      return typeof e == "object" && e !== null && e.$$typeof === S;
     }
-    function S(e) {
-      return typeof e == "object" && e !== null && e.$$typeof === O;
-    }
-    var T = ne, O = Symbol.for("react.transitional.element"), R = Symbol.for("react.portal"), v = Symbol.for("react.fragment"), x = Symbol.for("react.strict_mode"), J = Symbol.for("react.profiler"), V = Symbol.for("react.consumer"), z = Symbol.for("react.context"), X = Symbol.for("react.forward_ref"), H = Symbol.for("react.suspense"), B = Symbol.for("react.suspense_list"), Z = Symbol.for("react.memo"), h = Symbol.for("react.lazy"), Q = Symbol.for("react.activity"), K = Symbol.for("react.view_transition"), ee = Symbol.for("react.client.reference"), g = T.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, L = Object.prototype.hasOwnProperty, re = Array.isArray, N = console.createTask ? console.createTask : function() {
+    var v = ne, S = Symbol.for("react.transitional.element"), x = Symbol.for("react.portal"), c = Symbol.for("react.fragment"), O = Symbol.for("react.strict_mode"), j = Symbol.for("react.profiler"), V = Symbol.for("react.consumer"), z = Symbol.for("react.context"), X = Symbol.for("react.forward_ref"), H = Symbol.for("react.suspense"), B = Symbol.for("react.suspense_list"), Z = Symbol.for("react.memo"), g = Symbol.for("react.lazy"), Q = Symbol.for("react.activity"), K = Symbol.for("react.view_transition"), ee = Symbol.for("react.client.reference"), N = v.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, Y = Object.prototype.hasOwnProperty, re = Array.isArray, C = console.createTask ? console.createTask : function() {
       return null;
     };
-    T = {
+    v = {
       react_stack_bottom_frame: function(e) {
         return e();
       }
     };
-    var Y, I = {}, $ = T.react_stack_bottom_frame.bind(
-      T,
+    var I, $ = {}, F = v.react_stack_bottom_frame.bind(
+      v,
       s
-    )(), F = N(f(s)), M = {};
-    w.Fragment = v, w.jsx = function(e, r, t) {
-      var n = 1e4 > g.recentlyCreatedOwnerStacks++;
+    )(), M = C(m(s)), W = {};
+    w.Fragment = c, w.jsx = function(e, r, t) {
+      var n = 1e4 > N.recentlyCreatedOwnerStacks++;
       if (n) {
-        var E = Error.stackTraceLimit;
+        var _ = Error.stackTraceLimit;
         Error.stackTraceLimit = 10;
-        var c = Error("react-stack-top-frame");
-        Error.stackTraceLimit = E;
-      } else c = $;
-      return b(
+        var i = Error("react-stack-top-frame");
+        Error.stackTraceLimit = _;
+      } else i = F;
+      return p(
         e,
         r,
         t,
         !1,
-        c,
-        n ? N(f(e)) : F
+        i,
+        n ? C(m(e)) : M
       );
     }, w.jsxs = function(e, r, t) {
-      var n = 1e4 > g.recentlyCreatedOwnerStacks++;
+      var n = 1e4 > N.recentlyCreatedOwnerStacks++;
       if (n) {
-        var E = Error.stackTraceLimit;
+        var _ = Error.stackTraceLimit;
         Error.stackTraceLimit = 10;
-        var c = Error("react-stack-top-frame");
-        Error.stackTraceLimit = E;
-      } else c = $;
-      return b(
+        var i = Error("react-stack-top-frame");
+        Error.stackTraceLimit = _;
+      } else i = F;
+      return p(
         e,
         r,
         t,
         !0,
-        c,
-        n ? N(f(e)) : F
+        i,
+        n ? C(m(e)) : M
       );
     };
   }()), w;
 }
-var G;
+var J;
 function ie() {
-  return G || (G = 1, process.env.NODE_ENV === "production" ? j.exports = le() : j.exports = ce()), j.exports;
+  return J || (J = 1, process.env.NODE_ENV === "production" ? h.exports = le() : h.exports = ce()), h.exports;
 }
 var fe = ie();
 const me = ae(
   ({
     as: l = "div",
-    radius: _ = u.radius,
-    depth: i = u.depth,
-    strength: f = u.strength,
+    radius: R = u.radius,
+    depth: f = u.depth,
+    strength: m = u.strength,
     falloff: o = u.falloff,
     chromaticAberration: s = u.chromaticAberration,
-    blur: m = u.blur,
-    saturation: d = u.saturation,
+    blur: d = u.blur,
+    saturation: E = u.saturation,
     brightness: y = u.brightness,
     specular: P = u.specular,
-    resolution: b = u.resolution,
-    fallbackBlur: k = u.fallbackBlur,
-    children: S
-  }, T) => {
-    const O = W(null), R = W(null), v = oe(
+    resolution: p = u.resolution,
+    fallbackBlur: b = u.fallbackBlur,
+    shadow: k = u.shadow,
+    children: v
+  }, S) => {
+    const x = q(null), c = q(null), O = oe(
       () => ({
-        radius: _,
-        depth: i,
-        strength: f,
+        radius: R,
+        depth: f,
+        strength: m,
         falloff: o,
         chromaticAberration: s,
-        blur: m,
-        saturation: d,
+        blur: d,
+        saturation: E,
         brightness: y,
         specular: P,
-        resolution: b,
-        fallbackBlur: k
+        resolution: p,
+        fallbackBlur: b,
+        shadow: k
       }),
       [
-        _,
-        i,
+        R,
         f,
+        m,
         o,
         s,
-        m,
         d,
+        E,
         y,
         P,
+        p,
         b,
         k
       ]
     );
-    return q(() => {
-      const x = O.current;
-      return x instanceof HTMLElement && (R.current = ue(x, v)), () => {
-        R.current?.destroy(), R.current = null;
+    return D(() => {
+      const j = x.current;
+      return j instanceof HTMLElement && (c.current = ue(j, O)), () => {
+        c.current?.destroy(), c.current = null;
       };
-    }, []), q(() => {
-      R.current?.update(v);
-    }, [v]), se(
-      T,
+    }, []), D(() => {
+      c.current?.update(O);
+    }, [O]), se(
+      S,
       () => ({
         refresh: () => {
-          R.current?.refresh();
+          c.current?.refresh();
         }
       }),
       []
-    ), /* @__PURE__ */ fe.jsx(l, { ref: O, children: S });
+    ), /* @__PURE__ */ fe.jsx(l, { ref: x, children: v });
   }
 );
 me.displayName = "LiquidGlass";

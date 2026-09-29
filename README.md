@@ -54,6 +54,10 @@ packages/mizuui-liquid-glass-core
 
 Run:
 
+This will increase the version number (ignore errors):
+npm version patch
+
+This will pask the release:
 npm pack --dry-run
 
 This should show the files npm intends to publish.
