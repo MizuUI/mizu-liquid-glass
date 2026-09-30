@@ -12,10 +12,10 @@ export default defineConfig({
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
       // Use the package sources directly so the playground never needs a build.
-      'mizuui-liquid-glass-vue': fileURLToPath(
+      '@mizuui/liquid-glass-vue': fileURLToPath(
         new URL('../packages/mizuui-liquid-glass-vue/src/index.js', import.meta.url),
       ),
-      'mizuui-liquid-glass-core': fileURLToPath(
+      '@mizuui/liquid-glass-core': fileURLToPath(
         new URL('../packages/mizuui-liquid-glass-core/src/index.js', import.meta.url),
       ),
     },

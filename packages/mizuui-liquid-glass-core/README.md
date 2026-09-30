@@ -8,11 +8,11 @@ element is genuinely refracted through a bevel. There is no blur by default: thi
 is glass, not frost.
 
 ```bash
-npm install mizuui-liquid-glass-core
+npm install @mizuui/liquid-glass-core
 ```
 
 ```js
-import { createLiquidGlass } from "mizuui-liquid-glass-core";
+import { createLiquidGlass } from "@mizuui/liquid-glass-core";
 
 const glass = createLiquidGlass(document.querySelector("#panel"), {
   radius: 28,
@@ -47,3 +47,18 @@ in a way that observer cannot see.
 
 `backdrop-filter: url(#filter)` currently works in Chromium. Safari and Firefox
 fall back to `fallbackBlur` plus the specular rim.
+
+## Related packages
+
+- [`@mizuui/liquid-glass-vue`](../mizuui-liquid-glass-vue/README.md) — `<LiquidGlass>` for Vue 3
+- [`@mizuui/liquid-glass-react`](../mizuui-liquid-glass-react/README.md) — `<LiquidGlass>` for React
+
+## Development
+
+This package is part of the [Liquid Glass monorepo](../../README.md). See
+[BUILDING.md](../../BUILDING.md) for how to build from source and
+[PUBLISHING.md](../../PUBLISHING.md) for the release process.
+
+## License
+
+[MIT](../../LICENSE) © MizuUI

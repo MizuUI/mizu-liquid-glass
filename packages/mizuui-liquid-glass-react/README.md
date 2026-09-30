@@ -4,13 +4,13 @@
 the backdrop is refracted through a bevel, not blurred into frost.
 
 ```bash
-npm install mizuui-liquid-glass-react
+npm install @mizuui/liquid-glass-react
 ```
 
 ## Usage
 
 ```tsx
-import LiquidGlass from "mizuui-liquid-glass-react";
+import LiquidGlass from "@mizuui/liquid-glass-react";
 
 export default function App() {
   return (
@@ -31,7 +31,7 @@ Or with a custom element:
 
 ## Props
 
-All `mizuui-liquid-glass-core` options are exposed as props:
+All `@mizuui/liquid-glass-core` options are exposed as props:
 
 - `radius`
 - `depth`
@@ -58,7 +58,7 @@ A ref can be used to access the component's `refresh()` method.
 
 ```tsx
 import { useRef } from "react";
-import LiquidGlass from "mizuui-liquid-glass-react";
+import LiquidGlass from "@mizuui/liquid-glass-react";
 
 export default function App() {
   const glassRef = useRef(null);
@@ -77,3 +77,18 @@ export default function App() {
 
 The effect needs something behind it to bend, and the element sizes itself from
 its content. Give it padding and a width like any other element.
+
+## Related packages
+
+- [`@mizuui/liquid-glass-core`](../mizuui-liquid-glass-core/README.md) — framework-agnostic rendering engine
+- [`@mizuui/liquid-glass-vue`](../mizuui-liquid-glass-vue/README.md) — `<LiquidGlass>` for Vue 3
+
+## Development
+
+This package is part of the [Liquid Glass monorepo](../../README.md). See
+[BUILDING.md](../../BUILDING.md) for how to build from source and
+[PUBLISHING.md](../../PUBLISHING.md) for the release process.
+
+## License
+
+[MIT](../../LICENSE) © MizuUI

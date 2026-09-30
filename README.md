@@ -1,326 +1,101 @@
-# MizuUI Liquid Glass Publishing Process
+# Liquid Glass
 
-This is the process that worked for publishing the Liquid Glass packages to npm.
+Real refracting glass for the web — not frosted blur. Liquid Glass generates
+an SVG displacement map for a rounded bevel and feeds it through
+`backdrop-filter`, so whatever sits behind an element is genuinely bent
+through glass instead of being blurred into frost.
 
----
+This monorepo contains a framework-agnostic core engine plus thin wrapper
+components for Vue 3 and React.
 
-## PACKAGE STRUCTURE
+| Package | Version | Description |
+| --- | --- | --- |
+| [`@mizuui/liquid-glass-core`](packages/mizuui-liquid-glass-core/README.md) | [![npm](https://img.shields.io/npm/v/@mizuui/liquid-glass-core)](https://www.npmjs.com/package/@mizuui/liquid-glass-core) | Framework-agnostic rendering engine, no build step |
+| [`@mizuui/liquid-glass-vue`](packages/mizuui-liquid-glass-vue/README.md) | [![npm](https://img.shields.io/npm/v/@mizuui/liquid-glass-vue)](https://www.npmjs.com/package/@mizuui/liquid-glass-vue) | `<LiquidGlass>` component for Vue 3 |
+| [`@mizuui/liquid-glass-react`](packages/mizuui-liquid-glass-react/README.md) | [![npm](https://img.shields.io/npm/v/@mizuui/liquid-glass-react)](https://www.npmjs.com/package/@mizuui/liquid-glass-react) | `<LiquidGlass>` component for React |
 
-packages/
-├── mizuui-liquid-glass-core
-├── mizuui-liquid-glass-vue
-└── mizuui-liquid-glass-react
+## Quick start
 
-Publish order:
+**Vue**
 
-1. Core
-2. Vue
-3. React
-
-Vue and React depend on Core.
-
----
-
-## STEP 1 - CORE PACKAGE
-
-Update package name:
-
-{
-"name": "@mizuui/liquid-glass-core"
-}
-
-The core package does NOT currently have a build step.
-
-Its package.json exports source files directly:
-
-{
-"main": "./src/index.js",
-"module": "./src/index.js"
-}
-
-Therefore do NOT run:
-
-npm run build
-
-unless a build script has been added later.
-
----
-
-## STEP 2 - VERIFY PACKAGE CONTENTS
-
-From:
-
-packages/mizuui-liquid-glass-core
-
-Run:
-
-This will increase the version number (ignore errors):
-npm version patch
-
-This will pask the release:
-npm pack --dry-run
-
-This should show the files npm intends to publish.
-
----
-
-## STEP 3 - LOGIN TO NPM
-
-Check current account:
-
-npm whoami
-
-If needed:
-
-npm login
-
----
-
-## STEP 4 - PUBLISH CORE
-
-From:
-
-packages/mizuui-liquid-glass-core
-
-Run:
-
-npm publish --access public
-
-If successful:
-
-https://www.npmjs.com/package/@mizuui/liquid-glass-core
-
----
-
-## STEP 5 - UPDATE VUE PACKAGE
-
-package.json
-
-{
-"name": "@mizuui/liquid-glass-vue",
-
-"dependencies": {
-"@mizuui/liquid-glass-core": "^0.1.0"
-}
-}
-
-Update imports:
-
-FROM
-
-import {
-createLiquidGlass,
-defaultOptions
-} from 'liquid-glass-core'
-
-TO
-
-import {
-createLiquidGlass,
-defaultOptions
-} from '@mizuui/liquid-glass-core'
-
----
-
-## STEP 6 - BUILD VUE PACKAGE
-
-From:
-
-packages/mizuui-liquid-glass-vue
-
-Install dependencies:
-
-npm install
-
-Build:
-
-npm run build
-
-Verify dist folder exists.
-
-Example:
-
-dist/
-├── liquid-glass-vue.es.js
-└── liquid-glass-vue.umd.js
-
----
-
-## STEP 7 - PUBLISH VUE PACKAGE
-
-npm publish --access public
-
-Result:
-
-https://www.npmjs.com/package/@mizuui/liquid-glass-vue
-
----
-
-## STEP 8 - UPDATE REACT PACKAGE
-
-package.json
-
-{
-"name": "@mizuui/liquid-glass-react",
-
-"dependencies": {
-"@mizuui/liquid-glass-core": "^0.1.0"
-},
-
-"peerDependencies": {
-"react": "^19.0.0",
-"react-dom": "^19.0.0"
-}
-}
-
-Update imports:
-
-FROM
-
-import {
-createLiquidGlass,
-defaultOptions
-} from 'liquid-glass-core';
-
-TO
-
-import {
-createLiquidGlass,
-defaultOptions
-} from '@mizuui/liquid-glass-core';
-
----
-
-## STEP 9 - REACT DEVELOPMENT DEPENDENCIES
-
-React must exist in devDependencies for local development.
-
-{
-"devDependencies": {
-"react": "^19.0.0",
-"react-dom": "^19.0.0",
-"@types/react": "^19.0.0",
-"@types/react-dom": "^19.0.0",
-"@vitejs/plugin-react": "^5.0.0",
-"typescript": "^5.0.0",
-"vite": "^7.0.0"
-}
-}
-
-Without this you will see:
-
-Cannot find module 'react'
-
----
-
-## STEP 10 - BUILD REACT PACKAGE
-
-From:
-
-packages/mizuui-liquid-glass-react
-
-Install dependencies:
-
-npm install
-
-Build:
-
-npm run build
-
-Verify dist folder exists.
-
----
-
-## STEP 11 - PUBLISH REACT PACKAGE
-
-npm publish --access public
-
-Result:
-
-https://www.npmjs.com/package/@mizuui/liquid-glass-react
-
----
-
-## IMPORTANT LESSONS LEARNED
-
-1. npm version patch is NOT required for first publish.
-
-2. npm version patch successfully increments the version,
-   but can trigger workspace dependency resolution afterwards.
-
-3. The original issue was caused by package references
-   still pointing at:
-
-   liquid-glass-core
-
-   instead of:
-
-   @mizuui/liquid-glass-core
-
-4. The core package currently has NO build script.
-
-   Therefore:
-
-   npm run build
-
-   fails with:
-
-   Missing script: "build"
-
-   which is expected.
-
-5. npm pack --dry-run is the safest way to verify
-   package contents before publishing.
-
----
-
-## FINAL PACKAGE NAMES
-
-@mizuui/liquid-glass-core
-
-@mizuui/liquid-glass-vue
-
-@mizuui/liquid-glass-react
-
----
-
-## CONSUMER INSTALLS
-
-Vue:
-
+```bash
 npm install @mizuui/liquid-glass-vue
+```
 
-React:
+```vue
+<script setup>
+import { LiquidGlass } from "@mizuui/liquid-glass-vue";
+</script>
 
+<template>
+  <LiquidGlass :radius="28" :strength="80">
+    <h1>Anything in here sits on glass</h1>
+  </LiquidGlass>
+</template>
+```
+
+**React**
+
+```bash
 npm install @mizuui/liquid-glass-react
+```
 
-Core:
+```tsx
+import LiquidGlass from "@mizuui/liquid-glass-react";
 
+export default function App() {
+  return (
+    <LiquidGlass radius={28} strength={80}>
+      <h1>Anything in here sits on glass</h1>
+    </LiquidGlass>
+  );
+}
+```
+
+**Vanilla JS**
+
+```bash
 npm install @mizuui/liquid-glass-core
+```
 
----
+```js
+import { createLiquidGlass } from "@mizuui/liquid-glass-core";
 
-## RELEASE PROCESS FOR FUTURE CHANGES
+const glass = createLiquidGlass(document.querySelector("#panel"), {
+  radius: 28,
+  strength: 80,
+});
+```
 
-Core Changes:
+See each package's README (linked in the table above) for the full list of
+props/options, browser support notes, and the ref/instance API.
 
-1. Update code
-2. npm version patch
-3. npm publish --access public
+## Repository structure
 
-Vue Changes:
+```
+package.json                     # root workspace config (npm workspaces)
+packages/
+  mizuui-liquid-glass-core/      # rendering engine — plain ESM, no build step
+  mizuui-liquid-glass-vue/       # Vue 3 wrapper — built with Vite
+  mizuui-liquid-glass-react/     # React wrapper — built with Vite
+playground/                      # Vite + Vue demo app used for local development
+```
 
-1. Update code
-2. npm run build
-3. npm version patch
-4. npm publish --access public
+## Documentation
 
-React Changes:
+- [BUILDING.md](BUILDING.md) — how to clone this repo, install dependencies,
+  and build the packages/playground yourself.
+- [PUBLISHING.md](PUBLISHING.md) — the verified process for releasing new
+  versions of the packages to npm.
 
-1. Update code
-2. npm run build
-3. npm version patch
-4. npm publish --access public
+## Browser support
 
-Always publish Core before publishing Vue or React
-if they depend on a newer Core version.
+The real refraction effect relies on `backdrop-filter: url(#filter)`, which
+currently only works in Chromium-based browsers. Safari and Firefox
+automatically fall back to a plain blur plus a specular rim so the component
+still looks reasonable everywhere.
+
+## License
+
+[MIT](LICENSE) © MizuUI
+
