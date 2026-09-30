@@ -1,6 +1,6 @@
 {
   "name": "@mizuui/liquid-glass-react",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "A React LiquidGlass component. Anything inside the component sits on real refracting glass.",
   "type": "module",
   "license": "MIT",
