@@ -359,5 +359,6 @@ const me = ae(
 );
 me.displayName = "LiquidGlass";
 export {
-  me as LiquidGlass
+  me as LiquidGlass,
+  me as default
 };

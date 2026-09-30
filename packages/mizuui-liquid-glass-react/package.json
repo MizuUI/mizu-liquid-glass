@@ -7,9 +7,11 @@
 
   "main": "./dist/mizuui-liquid-glass-react.umd.js",
   "module": "./dist/mizuui-liquid-glass-react.es.js",
+  "types": "./index.d.ts",
 
   "exports": {
     ".": {
+    "types": "./index.d.ts",
     "import": "./dist/mizuui-liquid-glass-react.es.js",
     "require": "./dist/mizuui-liquid-glass-react.umd.js"
     }
@@ -17,6 +19,7 @@
 
   "files": [
     "dist",
+    "index.d.ts",
     "README.md"
   ],
 
